@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VSIX URL Generator</title>
+
+  <link rel="stylesheet" href="./main.css">
+</head>
+<body>
+  <div class="content">
+    <div class="inputs">
+      <input 
+        type="text" 
+        id="extention"
+
+        placeholder="creator.extention"
+      >
+      <input 
+        type="text" 
+        id="version"
+
+        placeholder="version"
+      >
+    </div>
+    <button id="generate">Generate URL</button>
+
+    <a id="download">Download VSIX</a>
+  </div>
+
+  <script>
+    const extention = () => document.getElementById('extention').value;
+    const version = () => document.getElementById('version').value;
+    const set = (url) => { document.getElementById('download').href = url };
+
+    document.getElementById('generate').addEventListener('click', () => {
+      const [full, ver] = [extention(), version()];
+
+      if (!full || !full.includes('.') || !ver) return;
+
+      const [pub, ext] = full.split('.')
+
+
+      set(`https://marketplace.visualstudio.com/_apis/public/gallery/publishers/${pub}/vsextensions/${ext}/${ver}/vspackage`);
+    })
+  </script>
+</body>
+</html>
